@@ -70,5 +70,25 @@
 .swiper-pagination-bullet-active {
   width: 28px;
   border-radius: 999px;
-  background: linear-gradient(to right, #2563eb, #06b6d4);
+  background: #7ea9f0;
 }
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7ea9f0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7ea9f0;
+}
+

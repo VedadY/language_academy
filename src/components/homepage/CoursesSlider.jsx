@@ -25,7 +25,7 @@ export default function CoursesSlider({courses}) {
 
                 {/* Header */}
 
-                <div className="text-center mb-16">
+                <div className="text-right mb-16">
 
                     <div className="inline-flex items-center gap-2 bg-white border border-blue-100 text-blue-700 px-5 py-2 rounded-full text-sm font-bold shadow-sm mb-6">
 
@@ -43,7 +43,7 @@ export default function CoursesSlider({courses}) {
 
                     </h2>
 
-                    <p className="max-w-2xl mx-auto text-slate-600 leading-8 text-sm sm:text-base">
+                    <p className="max-w-2xl text-slate-600 leading-8 text-sm sm:text-base">
 
                         یادگیری حرفه‌ای با متدهای مدرن آموزشی، اساتید باتجربه و مسیر
                         استاندارد رشد

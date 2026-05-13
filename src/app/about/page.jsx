@@ -1,13 +1,17 @@
 'use client';
 
 import Image from 'next/image';
+import { teachers } from "@/data/teachers";
 import {
-  Award,
   Users,
   BookOpen,
   Globe,
   CheckCircle,
   Target,
+  Award,
+  GraduationCap,
+  Sparkles,
+  BadgeCheck,
 } from 'lucide-react';
 
 const team = [
@@ -202,7 +206,7 @@ export default function AboutPage() {
           <div className="relative">
             <div className="relative overflow-hidden rounded-[32px] shadow-2xl">
               <Image
-                src="https://images.pexels.com/photos/256395/pexels-photo-256395.jpeg"
+                src="/images/1.png"
                 alt="کلاس زبان"
                 width={800}
                 height={600}
@@ -296,58 +300,150 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="bg-gray-50 py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Teachers */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white py-24">
+
+        {/* Glow */}
+
+
+        {/* Grid */}
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+          {/* Header */}
           <div className="mb-16 text-center">
-            <span className="mb-3 inline-block rounded-full bg-blue-50 px-4 py-1 text-sm font-medium text-blue-700">
-              تیم ما
+
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-5 py-2 text-sm font-medium text-blue-700">
+              <Sparkles className="w-4 h-4" />
+              تیم آموزشی آکادمی
             </span>
 
-            <h2 className="mb-4 text-4xl font-black text-gray-900">
-              اساتید و متخصصان آکادمی
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+              اساتید حرفه‌ای
+              <span className="text-blue-600"> آموزشگاه </span>
             </h2>
 
-            <p className="text-gray-500">
-              تیمی حرفه‌ای با تجربه بالا در آموزش زبان
+            <p className="mx-auto mt-6 max-w-2xl text-gray-500 leading-8">
+              تیم آموزشی ما متشکل از مدرسین باتجربه، متخصص و دارای
+              مدارک معتبر آموزشی است که با جدیدترین متدهای تدریس،
+              مسیر یادگیری زبان را برای شما ساده‌تر و جذاب‌تر می‌کنند.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((member) => (
+          {/* Cards */}
+          <div className="grid gap-7 sm:grid-cols-2 xl:grid-cols-3">
+
+            {teachers.map((teacher, index) => (
+
               <div
-                key={member.name}
-                className="group overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                key={teacher.slug}
+                className="group relative overflow-hidden rounded-[32px] border border-gray-100 bg-white/80 backdrop-blur-xl p-7 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-100/60"
               >
-                <div className="relative h-72 overflow-hidden">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                {/* Hover Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-b from-blue-500/0 via-transparent to-blue-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+                {/* Number */}
+                <div className="absolute left-6 top-6 text-5xl font-black text-gray-100 transition-colors duration-500 group-hover:text-blue-50">
+                  0{index + 1}
                 </div>
 
-                <div className="p-6">
-                  <h3 className="mb-1 text-lg font-bold text-gray-900">
-                    {member.name}
-                  </h3>
+                {/* Avatar */}
+                <div className="relative mb-6 flex items-center gap-4">
 
-                  <p className="mb-3 text-sm font-medium text-blue-600">
-                    {member.role}
-                  </p>
+                  <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-cyan-500 text-2xl font-black text-white shadow-xl shadow-blue-200">
+                    {teacher.name[0]}
+                  </div>
 
-                  <p className="text-sm leading-7 text-gray-500">
-                    {member.desc}
-                  </p>
+                  <div>
+                    <h3 className="text-xl font-black text-gray-900">
+                      {teacher.name}
+                    </h3>
+
+                    <p className="mt-1 text-sm font-medium text-blue-600">
+                      مدرس زبان انگلیسی
+                    </p>
+
+                    <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                      <BadgeCheck className="w-3.5 h-3.5" />
+                      عضو تیم آموزشی
+                    </div>
+                  </div>
                 </div>
+
+                {/* Description */}
+                <p className="leading-8 text-gray-600">
+                  {teacher.description}
+                </p>
+
+                {/* Education */}
+                <div className="mt-7">
+
+                  <div className="mb-3 flex items-center gap-2">
+                    <GraduationCap className="w-5 h-5 text-blue-600" />
+
+                    <h4 className="font-bold text-gray-900">
+                      سوابق آموزشی
+                    </h4>
+                  </div>
+
+                  <div className="space-y-2">
+                    {teacher.education.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-2 rounded-2xl bg-gray-50 px-4 py-3 text-sm text-gray-600"
+                      >
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Certificates */}
+                <div className="mt-6">
+
+                  <div className="mb-3 flex items-center gap-2">
+                    <Award className="w-5 h-5 text-amber-500" />
+
+                    <h4 className="font-bold text-gray-900">
+                      مدارک و گواهینامه‌ها
+                    </h4>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+
+                    {teacher.certificates.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700"
+                      >
+                        {item}
+                      </span>
+                    ))}
+
+                    {teacher.skills?.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+
+                  </div>
+                </div>
+
+                {/* Bottom Accent */}
+                <div className="mt-8 h-1 w-14 rounded-full bg-blue-100 transition-all duration-500 group-hover:w-28 group-hover:bg-blue-600"></div>
+
               </div>
             ))}
           </div>
         </div>
       </section>
+
     </div>
   );
 }

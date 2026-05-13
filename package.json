@@ -21,10 +21,14 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "slugify": "^1.6.9",
-    "swiper": "^12.1.4"
+    "swiper": "^12.1.4",
+    "bcryptjs": "^3.0.3"
+
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/node": "25.7.0",
+    "@types/react": "19.2.14",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",

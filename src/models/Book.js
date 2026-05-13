@@ -1,16 +1,67 @@
-// src/models/Book.js
-import mongoose from "mongoose";
+import { Schema, model, models } from "mongoose";
 
-const bookSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  description: String,
-  price: { type: Number, required: true },
-  image_url: String,
-  author: String,
-  pages: Number,
-  language: String,
-  stock: { type: Number, default: 0 },
-  is_active: { type: Boolean, default: true },
-}, { timestamps: true });
+const ProductSchema = new Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+    },
 
-export default mongoose.models.Book || mongoose.model("Book", bookSchema);
+    slug: {
+      type: String,
+      unique: true,
+      required: true,
+    },
+
+    description: {
+      type: String,
+      default: "",
+    },
+
+    price: {
+      type: Number,
+      required: true,
+    },
+
+    discountPrice: {
+      type: Number,
+    },
+
+    stock: {
+      type: Number,
+      default: 0,
+    },
+
+    images: [
+      {
+        type: String,
+      },
+    ],
+
+    category: {
+      type: String,
+      default: "",
+    },
+
+    author: {
+      type: String,
+      default: "",
+    },
+
+    publisher: {
+      type: String,
+      default: "",
+    },
+
+    active: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+export const Product =
+  models.Product || model("Product", ProductSchema);
